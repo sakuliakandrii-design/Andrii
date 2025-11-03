@@ -1,0 +1,175 @@
+﻿/* Секція відгуків */
+.reviews-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #fff; /* Білий фон */
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+    .reviews-section.show {
+        opacity: 1;
+        max-height: 2000px; /* достатньо для всіх карток */
+    }
+
+    .reviews-section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: #2e7d32;
+    }
+
+    .reviews-section .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        color: #555;
+    }
+
+/* Контейнер відгуків */
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    justify-items: center;
+}
+
+/* Картка відгуку */
+.review-card {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+    .review-card:hover {
+        transform: translateY(-5px);
+    }
+
+.review-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.review-user h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.review-user span {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+.review-content {
+    text-align: left;
+    position: relative;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: #f39c12;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+}
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+    .feedback-form input,
+    .feedback-form textarea {
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 10px rgba(46, 125, 50, 0.2);
+            outline: none;
+        }
+
+    .feedback-form button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        background-color: #2e7d32;
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+        .feedback-form button:hover {
+            background-color: #1b4d1b;
+            transform: scale(1.05);
+        }
+
+.review-text {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Кнопка та форма */
+.feedback-section {
+    margin: 50px 0;
+    text-align: center;
+}
+
+.more-reviews-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    margin-bottom: 30px;
+}
+
+    .more-reviews-btn:hover {
+        background-color: #1b4d1b;
+        color: #fff;
+    }
+
+/* Адаптивність */
+@media (max-width: 992px) {
+    .reviews-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews-container {
+        grid-template-columns: 1fr;
+    }
+}

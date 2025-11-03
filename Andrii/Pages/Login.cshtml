@@ -1,0 +1,28 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Увійти</h2>
+
+<form method="post" autocomplete="off">
+    <!-- Фіктивні поля для обходу підказки Chrome -->
+    <input type="text" name="fakeusernameremembered" style="display:none">
+    <input type="password" name="fakepasswordremembered" style="display:none">
+
+    <div>
+        <label>Логін</label>
+        <input name="Username" autocomplete="username" required />
+    </div>
+    <div>
+        <label>Пароль</label>
+        <input type="password" name="Password" autocomplete="new-password" required />
+    </div>
+    <button type="submit">Увійти</button>
+</form>
+
+@if (Model.ErrorMessage != null)
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}

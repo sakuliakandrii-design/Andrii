@@ -1,0 +1,169 @@
+﻿@page
+@model Andrii.Pages.DoctorModel
+
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="css/doctor.css">
+    <title>Doctor</title>
+    <style>
+        /* Центрування всього контейнера */
+        .center-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* горизонтальне центрування */
+            justify-content: center; /* вертикальне центрування */
+            min-height: 50vh; /* висота для центрування */
+        }
+
+        table {
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container {
+            display: grid;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h4 style="text-align:center;">Doctor</h4>
+
+    <!-- Центрований блок з двома кнопками -->
+    <div style="text-align:center; margin-bottom: 20px;">
+        <button id="toggleDoctorFormBtn" class="btn btn-secondary">Приховати форму</button>
+        <button id="toggleDoctorsListBtn" class="btn btn-secondary">Приховати список</button>
+    </div>
+
+    <hr />
+
+    <!-- Центрована форма -->
+    <div class="form-container center-container" id="addDoctorForm">
+        <div class="col-md-4">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <span class="text-danger">*</span>
+                    <label asp-for="Doctor.last_name" class="control-label"></label>
+                    <input asp-for="Doctor.last_name" class="form-control" />
+                    <span asp-validation-for="Doctor.last_name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <span class="text-danger">*</span>
+                    <label asp-for="Doctor.first_name" class="control-label"></label>
+                    <input asp-for="Doctor.first_name" class="form-control" />
+                    <span asp-validation-for="Doctor.first_name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.patronim" class="control-label"></label>
+                    <input asp-for="Doctor.patronim" class="form-control" />
+                    <span asp-validation-for="Doctor.patronim" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.specialization" class="control-label"></label>
+                    <input asp-for="Doctor.specialization" class="form-control" />
+                    <span asp-validation-for="Doctor.specialization" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.category" class="control-label"></label>
+                    <input asp-for="Doctor.category" class="form-control" />
+                    <span asp-validation-for="Doctor.category" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.ID_Room" class="control-label"></label>
+                    <select asp-for="Doctor.ID_Room" class="form-control" asp-items="ViewBag.ID_Room"></select>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.workphone" class="control-label"></label>
+                    <input asp-for="Doctor.workphone" class="form-control" />
+                    <span asp-validation-for="Doctor.workphone" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.created_at" class="control-label"></label>
+                    <input asp-for="Doctor.created_at" class="form-control" />
+                    <span asp-validation-for="Doctor.created_at" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Doctor.updated_at" class="control-label"></label>
+                    <input asp-for="Doctor.updated_at" class="form-control" />
+                    <span asp-validation-for="Doctor.updated_at" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Заголовок та таблиця лікарів -->
+    <div id="doctorsSection">
+        <h1 style="text-align:center;">Список лікарів</h1>
+        <table class="table" id="addDoctorList">
+            <thead>
+                <tr>
+                    <th>Прізвище</th>
+                    <th>Імʼя</th>
+                    <th>Кабінет</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var doctor in Model.DoctorsList)
+                {
+                    <tr>
+                        <td>@doctor.last_name</td>
+                        <td>@doctor.first_name</td>
+                        <td>@doctor.ID_Room</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a asp-page="Index">Головна</a>
+    </div>
+
+    <!-- Скрипт для керування кнопками -->
+    <script>
+        const toggleDoctorFormBtn = document.getElementById("toggleDoctorFormBtn");
+        const toggleDoctorsListBtn = document.getElementById("toggleDoctorsListBtn");
+        const doctorsSection = document.getElementById("doctorsSection");
+        const addDoctorForm = document.getElementById("addDoctorForm");
+
+        // Кнопка для форми
+        toggleDoctorFormBtn.addEventListener("click", function () {
+            const isHidden = addDoctorForm.style.display === "none";
+            addDoctorForm.style.display = isHidden ? "grid" : "none";
+            toggleDoctorFormBtn.textContent = isHidden ? "Приховати форму" : "Показати форму";
+        });
+
+        // Кнопка для списку
+        toggleDoctorsListBtn.addEventListener("click", function () {
+            const isHidden = doctorsSection.style.display === "none";
+            doctorsSection.style.display = isHidden ? "block" : "none";
+            toggleDoctorsListBtn.textContent = isHidden ? "Приховати список" : "Показати список";
+        });
+    </script>
+</body>
+</html>

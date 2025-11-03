@@ -1,0 +1,112 @@
+﻿/* === Глобальна кольорова гамма як на головній === */
+:root {
+    --bg-dark: #0b3d2e;
+    --bg-light: #1f7a4c;
+    --card: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.15);
+    --text: #ffffff;
+    --accent: #3dbb77;
+    --accent-dark: #2a8c5a;
+}
+
+/* === Фон як на головній (градієнт) === */
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--bg-dark), var(--bg-light));
+    background-attachment: fixed;
+}
+
+/* === Блоки (форма та таблиця) як картки переваг === */
+.col-md-4, .table-wrapper, table {
+    background: var(--card);
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* === Дві колонки === */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* === Заголовки === */
+h1, h4 {
+    text-align: center;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* === Поля введення === */
+input, select {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px;
+    width: 100%;
+}
+
+    input:focus, select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 5px var(--accent);
+        outline: none;
+    }
+
+/* === Кнопка === */
+.btn-primary {
+    background-color: var(--accent);
+    border: none;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .btn-primary:hover {
+        background-color: var(--accent-dark);
+    }
+
+/* === Таблиця === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+tr:hover {
+    background: rgba(61, 187, 119, 0.3);
+    transition: 0.3s;
+}
+
+/* === Посилання === */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }

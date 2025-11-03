@@ -1,0 +1,247 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відгуки</title>
+    <style>
+        /* ==== CSS ==== */
+
+        /* Секція відгуків */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #fff; /* Білий фон */
+            display: none; /* спочатку приховано */
+        }
+
+            /* Показуємо секцію при класі show */
+            .reviews-section.show {
+                display: block;
+            }
+
+            /* Заголовки */
+            .reviews-section h1 {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+                color: #2e7d32;
+            }
+
+            .reviews-section .subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 40px;
+                color: #555;
+            }
+
+        /* Контейнер відгуків */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        /* Картка відгуку */
+        .review-card {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+            .review-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .review-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-user h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .review-user span {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .review-content {
+            text-align: left;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: #f39c12;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+        }
+
+        .review-text {
+            margin-top: 10px;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Кнопка та форма */
+        .feedback-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .more-reviews-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1rem;
+            background-color: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            margin-bottom: 30px;
+        }
+
+            .more-reviews-btn:hover {
+                background-color: #1b4d1b;
+                color: #fff;
+            }
+
+        /* Форма */
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+            .feedback-form input,
+            .feedback-form textarea {
+                width: 100%;
+                padding: 10px 15px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                font-size: 1rem;
+            }
+
+            .feedback-form button {
+                padding: 12px 25px;
+                font-size: 1rem;
+                background-color: #f39c12;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+
+                .feedback-form button:hover {
+                    background-color: #d87e0a;
+                }
+
+    </style>
+</head>
+<body>
+
+    <section class="feedback-section">
+        <button onclick="toggleReviews()" class="more-reviews-btn">Прочитати всі відгуки</button>
+    </section>
+
+    <section class="reviews-section" id="reviewsSection">
+        <h1>Відгуки наших клієнтів</h1>
+        <p class="subtitle">Ми цінуємо кожного клієнта. Ось, що вони говорять про нас:</p>
+
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <h3>Максим Арнаут</h3>
+                        <span>Київ, Україна</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <span class="quote-icon">“</span>
+                    <p class="review-text">
+                        Дуже задоволений сервісом! Все швидко, якісно та професійно. Обов’язково звернуся ще.
+                    </p>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <h3>Ольга Коваленко</h3>
+                        <span>Львів, Україна</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <span class="quote-icon">“</span>
+                    <p class="review-text">
+                        Надзвичайно приємне обслуговування. Підтримка працює на вищому рівні!
+                    </p>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-user">
+                        <h3>Ігор Шевченко</h3>
+                        <span>Одеса, Україна</span>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <span class="quote-icon">“</span>
+                    <p class="review-text">
+                        Зручно, швидко та комфортно. Рекомендую всім, хто цінує якість.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleReviews() {
+            const reviews = document.getElementById('reviewsSection');
+            const button = document.querySelector('.more-reviews-btn');
+
+            reviews.classList.toggle('show');
+            button.textContent = reviews.classList.contains('show') ? 'Сховати відгуки' : 'Прочитати всі відгуки';
+        }
+    </script>
+    <section class="feedback-form-section">
+        <form method="post" class="feedback-form">
+            <h2 style="color: #dd00cf !important;">Залиште свій відгук</h2>
+            <input type="text" name="UserName" placeholder="Ваше ім'я" required />
+            <input type="email" name="UserEmail" placeholder="Ваш Email" required />
+            <textarea name="ReviewText" placeholder="Ваш відгук" rows="5" required></textarea>
+            <button type="submit">Надіслати відгук</button>
+        </form>
+    </section>
+</body>
+</html>
+

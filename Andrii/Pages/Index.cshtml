@@ -1,0 +1,109 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+
+
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic</title>
+    <link rel="stylesheet" href="site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Верхня панель з контактами -->
+    <div class="top-bar">
+        <span>Часи роботи: <b>8.00 - 22.00</b></span>
+        <div class="contacts">
+            <span>Email: <a href="mailto:all4terr@gmail.com">clinic@gmail.com</a></span>
+            <span>тел: <b>+38 (093) 190 40 20</b></span>
+        </div>
+    </div>
+
+    <!-- Навігаційне меню -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="@Url.Content("~/img/logo.png")" alt="Logo">
+            
+            <span>MyClinic</span>
+        </div>
+
+        <nav class="menu">
+            <a href="#">Каталог ▾</a>
+            <a href="#">Акції</a>
+            <a href="#">Для клієнтів ▾</a>
+            <a href="#">Контакти</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="Почніть писати назву...">
+        </div>
+    </header>
+
+    <!-- Блок переваг -->
+    <section class="advantages">
+        <h2>Наші переваги</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">
+                    <img src="@Url.Content("~/img/1.jpg")" alt="Logo" class="rounded-image">
+                </div>
+                <h3>Відгуки</h3>
+                <p>Надання високопрофесійної медичної допомоги втілено та уособлено у нашому гаслі – “Єдина краса, яку ми знаємо – це здоров’я”</p>
+            </div>
+            <script>
+                document.querySelector('.card').addEventListener('click', function () {
+                    window.location.href = '@Url.Page("/Privacy")';
+                });
+            </script>
+
+            <div class="card">
+                <div class="icon">💬</div>
+                <h3>Консультація</h3>
+                <p>Онлайн консультація з лікарем</p>
+            </div>
+
+            <div class="card" id="doctorCard">
+                <div class="icon">
+                    <img src="@Url.Content("~/img/images.png")" alt="Logo" class="rounded-image">
+                </div>
+                <h3>Лікарі</h3>
+                <p>Наші працівники</p>
+            </div>
+            <script>
+                document.getElementById('doctorCard').addEventListener('click', function() {
+                    window.location.href = '@Url.Page("/Doctor")';
+              
+                });
+            </script>
+            <div class="card" id="123Card">
+                <div class="icon">
+                    <img src="@Url.Content("~/img/snake.png")" alt="Logo" class="rounded-image">
+                </div>
+                <script>
+                    document.getElementById('123Card').addEventListener('click', function() {
+                        window.location.href = '@Url.Page("/Calendar")';
+
+                    });
+                </script>
+                <h3>День у день</h3>
+                <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p>
+            </div>
+
+            <div class="card">
+          
+                <div class="icon">
+                    <img src="@Url.Content("~/img/stetoscop.png")" alt="Logo" class="rounded-image">
+                </div>
+                <h3>Lorem</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labor</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

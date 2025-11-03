@@ -1,0 +1,41 @@
+﻿@page
+@model Andrii.Pages.CalendarModel
+@{
+    ViewData["Title"] = "Календар";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="view-buttons">
+    <button onclick="renderYear()">Рік</button>
+    <button onclick="renderMonth()">Місяць</button>
+    <button onclick="renderWeek()">Тиждень</button>
+</div>
+
+<div id="calendar"></div>
+
+<!-- Модальне вікно для додавання візиту -->
+<div id="visitModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Додати візит</h2>
+        <form method="post" asp-page-handler="AddVisit">
+            <input type="hidden" name="VisitDate" id="VisitDate" />
+            <div>
+                <label>Пацієнт (ID):</label>
+                <input type="number" name="ID_Patient" required />
+            </div>
+            <div>
+                <label>Лікар (ID):</label>
+                <input type="number" name="ID_Doctor" />
+            </div>
+            <div>
+                <label>Рекомендації:</label>
+                <textarea name="Recommendations"></textarea>
+            </div>
+            <button type="submit">Додати візит</button>
+        </form>
+    </div>
+</div>
+<link rel="stylesheet" href="~/css/calendar.css" />
+<script src="~/js/calendar.js"></script>
